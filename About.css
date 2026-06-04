@@ -1,0 +1,71 @@
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, rgb(104, 115, 142), rgb(118, 132, 155));
+}
+h1{
+    text-align: center;
+    }
+.moving-text{
+    font-size: 22px;
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+
+    background: linear-gradient(
+        90deg,
+        red,
+        orange,
+        yellow,
+        green,
+        blue,
+        indigo,
+        violet
+    );
+
+    background-size: 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: moveText 25s linear infinite,
+               rainbow 8s linear infinite;
+}
+
+/* ADD THIS NEW PART */
+.moving-text:hover{
+    animation-play-state: paused;
+    cursor: pointer;
+}
+
+@keyframes moveText{
+    from{
+        transform: translateX(100%);
+    }
+
+    to{
+        transform: translateX(-100%);
+    }
+}
+
+@keyframes rainbow{
+    0%{
+        background-position: 0%;
+    }
+
+    100%{
+        background-position: 400%;
+    }
+}  
+
+
+.feature-list{
+    text-align: center;
+    padding: 0;
+}
+
+.feature-list li{
+    list-style: none;
+}
+
+         
+   
